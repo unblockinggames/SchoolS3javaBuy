@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>key</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+#login {
+    width: 300px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #111c30;
+    border: 1px solid #263b5c;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#error {
+    color: #ff5555;
+    font-size: 13px;
+}
+
+iframe {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <h2>key</h2>
+    <input type="password" id="password"
+           placeholder="Enter key">
+    <button onclick="unlock()">Continue</button>
+    <p id="error"></p>
+</div>
+
+<iframe id="site" allowfullscreen></iframe>
+
+<script>
+function unlock() {
+    const password = document.getElementById("password").value;
+
+    if (password.trim().toLowerCase() === "eluxog") {
+        document.getElementById("login").style.display = "none";
+        const site = document.getElementById("site");
+        site.src = "https://gillawebxr.pages.dev";
+        site.style.display = "block";
+    } else {
+        document.getElementById("error").textContent = "Wrong key!";
+    }
+}
+
+document.getElementById("password").addEventListener("keydown", e => {
+    if (e.key === "Enter") unlock();
+});
+</script>
+
+</body>
+</html>
